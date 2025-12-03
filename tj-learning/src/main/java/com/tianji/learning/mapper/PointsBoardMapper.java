@@ -2,6 +2,7 @@ package com.tianji.learning.mapper;
 
 import com.tianji.learning.domain.po.PointsBoard;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * <p>
@@ -13,4 +14,10 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  */
 public interface PointsBoardMapper extends BaseMapper<PointsBoard> {
 
+
+    /**
+     * 创建积分榜单表
+     * @param tableName 表名
+     */
+    void createPointsBoardTable(@Param("tableName") String tableName);
 }

@@ -107,7 +107,6 @@ public class InteractionReplyServiceImpl extends ServiceImpl<InteractionReplyMap
                     vo.setTargetUserName(targetUser.getName());
                 }
             }
-            // TODO处理点赞信息
 
             vo.setLikedTimes(reply.getLikedTimes());
             voList.add(vo);
@@ -159,7 +158,6 @@ public class InteractionReplyServiceImpl extends ServiceImpl<InteractionReplyMap
                     vo.setTargetUserName(targetUser.getName());
                 }
             }
-            // TODO: 设置点赞数 likedTimes、是否已点赞 liked（需要查点赞表）
             vo.setLikedTimes(r.getLikedTimes());
             vo.setLiked(false);
 

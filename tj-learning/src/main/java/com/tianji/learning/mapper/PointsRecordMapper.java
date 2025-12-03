@@ -33,4 +33,8 @@ public interface PointsRecordMapper extends BaseMapper<PointsRecord> {
      */
     @Select("select type,sum(points) from points_record ${ew.customSqlSegment} GROUP BY type ")
     List<PointsRecord> queryUserPointsByDate(@Param(Constants.WRAPPER) QueryWrapper<PointsRecord> wrapper);
+
+
+
+    void createPointsRecordTable(String s);
 }

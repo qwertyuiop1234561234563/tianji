@@ -2,4 +2,17 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.tianji.learning.mapper.PointsRecordMapper">
 
+    <insert id="createPointsRecordTable">
+        create table `${tableName}`
+        (
+            id          bigint auto_increment comment '积分记录表id'
+                primary key,
+            user_id     bigint                             not null comment '用户id',
+            type        tinyint                            not null comment '积分方式：1-课程学习，2-每日签到，3-课程问答， 4-课程笔记，5-课程评价',
+            points      tinyint                            not null comment '积分值',
+            create_time datetime default CURRENT_TIMESTAMP not null comment '创建时间'
+        )
+            comment '学习积分记录，每个月底清零' charset = utf8mb4
+                                                row_format = DYNAMIC;
+    </insert>
 </mapper>

@@ -4,12 +4,16 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.tianji.common.utils.CollUtils;
 import com.tianji.common.utils.DateUtils;
 import com.tianji.common.utils.UserContext;
+import com.tianji.learning.constants.LearningConstants;
+import com.tianji.learning.constants.RedisConstants;
 import com.tianji.learning.domain.po.PointsRecord;
 import com.tianji.learning.domain.vo.PointsStatisticsVO;
 import com.tianji.learning.enums.PointsRecordType;
 import com.tianji.learning.mapper.PointsRecordMapper;
 import com.tianji.learning.service.IPointsRecordService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -25,14 +29,16 @@ import java.util.List;
  * @since 2025-11-30
  */
 @Service
+@RequiredArgsConstructor
 public class PointsRecordServiceImpl extends ServiceImpl<PointsRecordMapper, PointsRecord> implements IPointsRecordService {
 
+    private final StringRedisTemplate redisTemplate;
     @Override
     public void addPointsRecord(Long userId, int points, PointsRecordType type) {
         int maxPoints = type.getMaxPoints();
         int realPoints = points;
+        LocalDateTime now = LocalDateTime.now();
         if (maxPoints > 0) {
-            LocalDateTime now = LocalDateTime.now();
             LocalDateTime begin = DateUtils.getDayStartTime(now);
             LocalDateTime end = DateUtils.getDayEndTime(now);
             int currentPoints = queryUserPointsByTypeAndDate(userId, type, begin, end);
@@ -48,6 +54,8 @@ public class PointsRecordServiceImpl extends ServiceImpl<PointsRecordMapper, Poi
         record.setPoints(realPoints);
         record.setType(type);
         save(record);
+        String key = RedisConstants.POINTS_BOARD_KEY_PREFIX + DateUtils.format(now, DateUtils.POINTS_BOARD_SUFFIX_FORMATTER);
+        redisTemplate.opsForZSet().incrementScore(key,userId.toString(),realPoints);
     }
 
     @Override
@@ -73,6 +81,11 @@ public class PointsRecordServiceImpl extends ServiceImpl<PointsRecordMapper, Poi
             vos.add(vo);
         }
         return vos;
+    }
+
+    @Override
+    public void createPointsRecordLastestTable(Integer id) {
+        getBaseMapper().createPointsRecordTable(LearningConstants.POINTS_RECORD_TABLE_PREFIX + id);
     }
 
     private int queryUserPointsByTypeAndDate(Long userId, PointsRecordType type, LocalDateTime begin, LocalDateTime end) {

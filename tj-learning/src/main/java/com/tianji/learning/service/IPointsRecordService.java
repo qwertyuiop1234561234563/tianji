@@ -20,4 +20,6 @@ public interface IPointsRecordService extends IService<PointsRecord> {
     void addPointsRecord(Long userId, int i, PointsRecordType pointsRecordType);
 
     List<PointsStatisticsVO> queryMyPointsToday();
+
+    void createPointsRecordLastestTable(Integer id);
 }
