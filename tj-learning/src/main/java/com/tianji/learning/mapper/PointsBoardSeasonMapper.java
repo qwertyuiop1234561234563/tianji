@@ -8,8 +8,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  *  Mapper 接口
  * </p>
  *
- * @author foryou
- * @since 2025-11-30
+ * @author 虎哥
  */
 public interface PointsBoardSeasonMapper extends BaseMapper<PointsBoardSeason> {
 

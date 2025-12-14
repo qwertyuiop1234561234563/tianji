@@ -1,7 +1,5 @@
 package com.tianji.learning.controller;
 
-
-import com.tianji.learning.domain.vo.SignRecordVO;
 import com.tianji.learning.domain.vo.SignResultVO;
 import com.tianji.learning.service.ISignRecordService;
 import io.swagger.annotations.Api;
@@ -12,31 +10,23 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
+@Api(tags = "签到相关接口")
 @RestController
-@RequestMapping("/sign-record")
+@RequestMapping("sign-records")
 @RequiredArgsConstructor
-@Api(tags = "签到记录接口")
 public class SignRecordController {
+
     private final ISignRecordService recordService;
 
-    /**
-     * 添加签到记录
-     * @return
-     */
     @PostMapping
-    @ApiOperation("添加签到记录")
-    public SignResultVO addSignRecords() {
+    @ApiOperation("签到功能接口")
+    public SignResultVO addSignRecords(){
         return recordService.addSignRecords();
     }
-    /**
-     * 查询签到记录
-     * @return
-     */
+
     @GetMapping
     @ApiOperation("查询签到记录")
-    public SignRecordVO getSignRecords() {
-        return recordService.getSignRecords();
+    public Byte[] querySignRecords(){
+        return recordService.querySignRecords();
     }
 }

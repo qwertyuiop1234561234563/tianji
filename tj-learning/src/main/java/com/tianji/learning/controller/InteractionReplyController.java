@@ -16,35 +16,25 @@ import org.springframework.web.bind.annotation.*;
  * 互动问题的回答或评论 前端控制器
  * </p>
  *
- * @author foryou
- * @since 2025-11-29
+ * @author 虎哥
  */
 @RestController
 @RequestMapping("/replies")
 @RequiredArgsConstructor
-@Api(tags = "互动问题的回答或评论接口")
+@Api(tags = "互动问答相关接口 ")
 public class InteractionReplyController {
 
     private final IInteractionReplyService replyService;
-    /**
-     * 保存互动回答
-     * @param replyDTO 互动回答DTO
-     */
+
+    @ApiOperation("新增回答或评论")
     @PostMapping
-    @ApiOperation("保存互动回答")
     public void saveReply(@RequestBody ReplyDTO replyDTO) {
         replyService.saveReply(replyDTO);
     }
-    /**
-     * 分页查询互动回答
-     * @param query 分页查询参数
-     * @return 互动回答分页列表
-     */
-    @GetMapping("/page")
-    @ApiOperation("分页查询互动回答")
-    public PageDTO<ReplyVO> queryReply(ReplyPageQuery query) {
-        return replyService.queryReply(query);
+
+    @ApiOperation("分页查询回答或评论")
+    @GetMapping("page")
+    public PageDTO<ReplyVO> queryReplyPage(ReplyPageQuery pageQuery){
+        return replyService.queryReplyPage(pageQuery, false);
     }
-
-
 }

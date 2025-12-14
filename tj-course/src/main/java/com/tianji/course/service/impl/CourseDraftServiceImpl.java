@@ -404,7 +404,10 @@ public class CourseDraftServiceImpl extends ServiceImpl<CourseDraftMapper, Cours
 
         }
         //5.课程上架mq
-        rabbitMqHelper.send(MqConstants.Exchange.COURSE_EXCHANGE, MqConstants.Key.COURSE_UP_KEY, id);
+        rabbitMqHelper.sendAsyn(MqConstants.Exchange.COURSE_EXCHANGE,
+                MqConstants.Key.COURSE_UP_KEY,
+                id,
+                200L);
     }
 
     @Override
@@ -617,7 +620,7 @@ public class CourseDraftServiceImpl extends ServiceImpl<CourseDraftMapper, Cours
                         .eq(CourseDraft::getName, name)
                         .last(id != null, " and id !=" + id);
         //2.统计同名课程数量
-        Integer num = Math.toIntExact(baseMapper.selectCount(queryWrapper));
+        Integer num = baseMapper.selectCount(queryWrapper);
         //3.返回同名课程VO
         return new NameExistVO(num > 0);
     }

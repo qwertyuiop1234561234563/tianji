@@ -10,12 +10,12 @@ import com.tianji.learning.domain.po.LearningRecord;
  * 学习记录表 服务类
  * </p>
  *
- * @author foryou
- * @since 2025-11-28
+ * @author 虎哥
+ * @since 2022-12-10
  */
 public interface ILearningRecordService extends IService<LearningRecord> {
 
-    LearningLessonDTO queryLearningRecordByCourseId(Long courseId);
+    LearningLessonDTO queryLearningRecordByCourse(Long courseId);
 
     void addLearningRecord(LearningRecordFormDTO formDTO);
 }

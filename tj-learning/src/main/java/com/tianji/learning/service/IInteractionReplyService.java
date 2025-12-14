@@ -12,16 +12,15 @@ import com.tianji.learning.domain.vo.ReplyVO;
  * 互动问题的回答或评论 服务类
  * </p>
  *
- * @author foryou
- * @since 2025-11-29
+ * @author 虎哥
  */
 public interface IInteractionReplyService extends IService<InteractionReply> {
 
     void saveReply(ReplyDTO replyDTO);
 
-    PageDTO<ReplyVO> queryReply(ReplyPageQuery query);
+    PageDTO<ReplyVO> queryReplyPage(ReplyPageQuery pageQuery, boolean isStudent);
 
-    PageDTO<ReplyVO> queryReplyAdmin(ReplyPageQuery query);
+    void hiddenReply(Long id, Boolean hidden);
 
-    void setReplyHiddenById(Long id, Boolean hidden);
+    ReplyVO queryReplyById(Long id);
 }

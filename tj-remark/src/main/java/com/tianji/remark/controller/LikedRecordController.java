@@ -1,8 +1,6 @@
 package com.tianji.remark.controller;
 
-
 import com.tianji.remark.domain.dto.LikeRecordFormDTO;
-import com.tianji.remark.domain.po.LikedRecord;
 import com.tianji.remark.service.ILikedRecordService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -15,30 +13,27 @@ import java.util.Set;
 
 /**
  * <p>
- * 点赞记录表 前端控制器
+ * 点赞记录表 控制器
  * </p>
  *
- * @author foryou
- * @since 2025-11-29
+ * @author 虎哥
  */
 @RestController
-@RequestMapping("/likes")
 @RequiredArgsConstructor
-@Api(tags = "点赞记录表")
+@RequestMapping("/likes")
+@Api(tags = "点赞业务相关接口")
 public class LikedRecordController {
 
     private final ILikedRecordService likedRecordService;
-    /**
-     * 添加点赞记录
-     */
+
     @PostMapping
-    @ApiOperation("添加点赞记录")
-    public void addLikedRecord(@Valid @RequestBody LikeRecordFormDTO likedRecord){
-        likedRecordService.addLikedRecord(likedRecord);
+    @ApiOperation("点赞或取消点赞")
+    public void addLikeRecord(@Valid @RequestBody LikeRecordFormDTO recordDTO) {
+        likedRecordService.addLikeRecord(recordDTO);
     }
 
-    @GetMapping("/list")
-    @ApiOperation("查询点赞记录")
+    @GetMapping("list")
+    @ApiOperation("查询指定业务id的点赞状态")
     public Set<Long> isBizLiked(@RequestParam("bizIds") List<Long> bizIds){
         return likedRecordService.isBizLiked(bizIds);
     }

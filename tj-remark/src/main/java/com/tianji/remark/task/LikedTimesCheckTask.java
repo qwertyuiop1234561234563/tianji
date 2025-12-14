@@ -1,8 +1,5 @@
 package com.tianji.remark.task;
 
-
-import com.tianji.common.utils.UserContext;
-import com.tianji.remark.constants.RedisConstants;
 import com.tianji.remark.service.ILikedRecordService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -16,11 +13,13 @@ public class LikedTimesCheckTask {
 
     private static final List<String> BIZ_TYPES = List.of("QA", "NOTE");
     private static final int MAX_BIZ_SIZE = 30;
+
     private final ILikedRecordService recordService;
-    @Scheduled(fixedDelay = 1000 * 60)
-    public void checkLikedTimes() {
-        for(String bizType : BIZ_TYPES){
-            recordService.readLikedTimesAndSendMessage(bizType,MAX_BIZ_SIZE);
+
+    @Scheduled(fixedDelay = 20000)
+    public void checkLikedTimes(){
+        for (String bizType : BIZ_TYPES) {
+            recordService.readLikedTimesAndSendMessage(bizType, MAX_BIZ_SIZE);
         }
     }
 }

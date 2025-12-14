@@ -17,8 +17,8 @@ import java.time.LocalDateTime;
  * 学生课程表
  * </p>
  *
- * @author foryou
- * @since 2025-11-26
+ * @author 虎哥
+ * @since 2022-12-02
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -50,7 +50,7 @@ public class LearningLesson implements Serializable {
     private LessonStatus status;
 
     /**
-     * 每周学习频率，例如每周学习6小节，则频率为6
+     * 每周学习频率，每周3天，每天2节，则频率为6
      */
     private Integer weekFreq;
 

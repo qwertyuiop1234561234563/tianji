@@ -30,10 +30,10 @@ public class QuestionBizServiceImpl extends ServiceImpl<QuestionBizMapper, Quest
 
     @Override
     public int countUsedTimes(Long questionId) {
-        Integer count = Math.toIntExact(lambdaQuery()
+        Integer count = lambdaQuery()
                 .eq(QuestionBiz::getQuestionId, questionId)
-                .count());
-        return count == null ? 0 : Math.toIntExact(count);
+                .count();
+        return count == null ? 0 : count;
     }
 
     @Override
