@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tianji.promotion.mapper.UserCouponMapper">
+
+    <select id="queryMyCoupons" resultType="com.tianji.promotion.domain.po.Coupon"
+            parameterType="java.lang.Long">
+        select c.id,c.discount_type,c.`specific`,c.discount_value,c.threshold_amount,
+               c.max_discount_amount,uc.id AS creater
+        from user_coupon uc
+        INNER JOIN coupon c on uc.coupon_id=c.id
+        where uc.user_id=#{userId} and uc.status=1
+    </select>
+</mapper>
