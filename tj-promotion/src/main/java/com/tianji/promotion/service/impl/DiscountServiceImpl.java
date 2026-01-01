@@ -1,11 +1,13 @@
 package com.tianji.promotion.service.impl;
 
+import com.tianji.api.dto.promotion.CouponDiscountDTO;
 import com.tianji.common.utils.CollUtils;
 import com.tianji.common.utils.UserContext;
-import com.tianji.promotion.domain.dto.CouponDiscountDTO;
+import com.tianji.promotion.domain.dto.OrderCouponDTO;
 import com.tianji.promotion.domain.dto.OrderCourseDTO;
 import com.tianji.promotion.domain.po.Coupon;
 import com.tianji.promotion.domain.po.CouponScope;
+import com.tianji.promotion.enums.UserCouponStatus;
 import com.tianji.promotion.mapper.UserCouponMapper;
 import com.tianji.promotion.service.ICouponScopeService;
 import com.tianji.promotion.service.IDiscountService;
@@ -71,6 +73,23 @@ public class DiscountServiceImpl implements IDiscountService {
         return findBestSolution(list);
     }
 
+    @Override
+    public CouponDiscountDTO queryDiscountDetailByOrder(OrderCouponDTO orderCouponDTO) {
+        // 1.查询用户优惠券
+        List<Long> userCouponIds = orderCouponDTO.getUserCouponIds();
+        List<Coupon> coupons = userCouponMapper.queryCouponByUserCouponIds(userCouponIds, UserCouponStatus.UNUSED);
+        if (CollUtils.isEmpty(coupons)) {
+            return null;
+        }
+        // 2.查询优惠券对应课程
+        Map<Coupon, List<OrderCourseDTO>> availableCouponMap = findAvailableCoupon(coupons, orderCouponDTO.getCourseList());
+        if (CollUtils.isEmpty(availableCouponMap)) {
+            return null;
+        }
+        // 3.查询优惠券规则
+        return calculateSolutionDiscount(availableCouponMap, orderCouponDTO.getCourseList(), coupons);
+    }
+
     private List<CouponDiscountDTO> findBestSolution(List<CouponDiscountDTO> list) {
         Map<String,CouponDiscountDTO> moreDiscountMap = new HashMap<>();
         Map<Integer,CouponDiscountDTO> lessCouponMap = new HashMap<>();
@@ -100,6 +119,7 @@ public class DiscountServiceImpl implements IDiscountService {
                                                         List<Coupon> solution) {
         CouponDiscountDTO dto= new CouponDiscountDTO();
         Map<Long, Integer> detailMap = courses.stream().collect(Collectors.toMap(OrderCourseDTO::getId, o -> 0));
+        dto.setDiscountDetail(detailMap);
         for (Coupon coupon : solution) {
             List<OrderCourseDTO> availableCourses = couponsMap.get(coupon);
             int totalAmount = availableCourses.stream().mapToInt(oc -> oc.getPrice() - detailMap.get(oc.getId())).sum();
